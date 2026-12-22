@@ -220,7 +220,8 @@ def get_entries_for_user(user_id, wallet=None) -> list:
     owner = norm_addr(wallet)
     return [e for e in get_all_entries()
             if (user_id is not None and e.get("user_id") == user_id)
-            or (owner and norm_addr(e.get("owner_address")) == owner)]
+            or (e.get("user_id") is None and owner
+                and norm_addr(e.get("owner_address")) == owner)]
 
 
 def get_user_reviews(user_id) -> list:
@@ -295,7 +296,8 @@ def get_attempts_against(user_id, wallet=None) -> list:
     owner = norm_addr(wallet)
     return [a for a in _read_json(ATTEMPTS_FILE, [])
             if (user_id is not None and a.get("matched_user_id") == user_id)
-            or (owner and norm_addr(a.get("matched_owner_address")) == owner)]
+            or (a.get("matched_user_id") is None and owner
+                and norm_addr(a.get("matched_owner_address")) == owner)]
 
 
 if __name__ == "__main__":

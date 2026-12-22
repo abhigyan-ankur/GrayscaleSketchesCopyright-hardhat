@@ -42,9 +42,11 @@ SIFT_CANDIDATE_THRESHOLD = 40
 
 
 def _is_own(entry: dict, user_id, wallet) -> bool:
-    """True if this registered work belongs to the uploader."""
-    if user_id is not None and entry.get("user_id") == user_id:
-        return True
+    """True if this registered work belongs to the uploader.
+    The login account decides. The wallet is only a fallback for rows that
+    have no account (CLI / older entries)."""
+    if user_id is not None and entry.get("user_id") is not None:
+        return entry["user_id"] == user_id
     w = norm_addr(wallet)
     return bool(w) and norm_addr(entry.get("owner_address")) == w
 
